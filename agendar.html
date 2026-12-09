@@ -24,18 +24,67 @@
       }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
       background: radial-gradient(circle at top center, #8B1320 0%, #5C0B14 45%, #3B060D 100%);
+      background-attachment: fixed;
       min-height: 100vh;
+    }
+    .glow-gold:hover { box-shadow: 0 0 28px rgba(245, 184, 46, 0.55); }
+    .glow-pine:hover { box-shadow: 0 0 25px rgba(30, 130, 76, 0.55); }
+
+    /* Cristal de hielo navideño colgante en la esquina */
+    #crystal-container {
+      position: fixed;
+      top: 0;
+      right: 28px;
+      z-index: 60;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #crystal-container:hover {
+      transform: translateY(22px) rotate(12deg);
+    }
+    .crystal-thread {
+      width: 1.5px;
+      height: 64px;
+      background: linear-gradient(to bottom, rgba(253, 230, 138, 0.25), rgba(245, 184, 46, 0.9));
+      margin: 0 auto;
+    }
+    .crystal-icon {
+      filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.85));
+      animation: gentleSway 4s ease-in-out infinite;
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
     }
   </style>
 </head>
-<body class="text-snowWhite antialiased flex flex-col items-center justify-center p-4 sm:p-6">
+<body class="text-snowWhite antialiased flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-x-hidden">
 
-  <div class="w-full max-w-xl bg-rubyCard/90 backdrop-blur-md border border-festiveGold/40 rounded-2xl p-6 sm:p-10 shadow-2xl">
+  <!-- CRISTAL DE HIELO COLGANTE INTERACTIVO -->
+  <div id="crystal-container" title="Edición Diciembre · JB Funnels">
+    <div class="crystal-thread"></div>
+    <svg class="w-8 h-8 text-champagne crystal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="2" x2="12" y2="22"></line>
+      <line x1="2" y1="12" x2="22" y2="12"></line>
+      <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+      <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"></line>
+      <polyline points="9 4 12 7 15 4"></polyline>
+      <polyline points="9 20 12 17 15 20"></polyline>
+      <polyline points="4 9 7 12 4 15"></polyline>
+      <polyline points="20 9 17 12 20 15"></polyline>
+    </svg>
+  </div>
+
+  <!-- FONDO ANIMADO NAVIDEÑO: NIEVE, CRISTALES DE HIELO + MATRIX AL TOCAR -->
+  <canvas id="winterCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-90"></canvas>
+
+  <div class="w-full max-w-xl bg-rubyCard/90 backdrop-blur-md border border-festiveGold/40 rounded-2xl p-6 sm:p-10 shadow-2xl relative z-10">
     
     <!-- Encabezado -->
     <div class="text-center mb-8">
@@ -75,12 +124,12 @@
       </div>
 
       <button type="submit" id="btnContinuar"
-              class="w-full mt-2 py-4 rounded-xl bg-festiveGold hover:bg-amber-400 text-crimsonDeep font-extrabold text-sm uppercase tracking-wider transition shadow-lg">
+              class="w-full mt-2 py-4 rounded-xl bg-festiveGold hover:bg-amber-400 text-crimsonDeep font-extrabold text-sm uppercase tracking-wider transition shadow-lg glow-gold">
         Continuar al Paso de Pago ($99 MXN) &rarr;
       </button>
     </form>
 
-    <!-- PASO 2: OPCIONES DE PAGO (OCULTO HASTA QUE LLENAN EL FORMULARIO) -->
+    <!-- PASO 2: OPCIONES DE PAGO -->
     <div id="seccionPago" class="hidden space-y-5 text-center">
       <div class="p-4 rounded-xl bg-pineGreen/30 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm">
         ✅ <strong>¡Datos registrados!</strong> Selecciona tu método preferido para cubrir los <strong>$99 MXN</strong> y desbloquear el calendario:
@@ -88,7 +137,7 @@
 
       <!-- Botón Mercado Pago -->
       <a href="https://mpago.la/315psbh"
-         class="block w-full py-4 px-6 rounded-xl bg-festiveGold hover:bg-amber-400 text-crimsonDeep font-black text-sm uppercase tracking-wider transition shadow-xl">
+         class="block w-full py-4 px-6 rounded-xl bg-festiveGold hover:bg-amber-400 text-crimsonDeep font-black text-sm uppercase tracking-wider transition shadow-xl glow-gold">
         💳 Pagar $99 MXN con Mercado Pago
       </a>
       <p class="text-[11px] text-red-200/80 -mt-3">
@@ -103,7 +152,7 @@
 
       <!-- Botón Transferencia WhatsApp -->
       <a id="btnWhatsAppTransfer" href="#" target="_blank"
-         class="block w-full py-3.5 px-6 rounded-xl bg-pineGreen hover:bg-pineBright border border-emerald-400/30 text-white font-bold text-sm transition shadow-lg">
+         class="block w-full py-3.5 px-6 rounded-xl bg-pineGreen hover:bg-pineBright border border-emerald-400/30 text-white font-bold text-sm transition shadow-lg glow-pine">
         🏦 Pagar por Transferencia (Enviar WhatsApp)
       </a>
       <p class="text-[11px] text-red-200/80 -mt-3">
@@ -118,7 +167,7 @@
 
   <script>
     // https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec
-    const SCRIPT_URL = "PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec";
 
     document.getElementById('prefiltroForm').addEventListener('submit', function(e) {
       e.preventDefault();
@@ -131,8 +180,7 @@
       btn.disabled = true;
       btn.innerText = "Guardando datos...";
 
-      // Enviar a Google Sheets en segundo plano
-      if (SCRIPT_URL && SCRIPT_URL !== "PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT") {
+      if (SCRIPT_URL && SCRIPT_URL !== "https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec") {
         fetch(SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
@@ -141,16 +189,157 @@
         }).catch(err => console.error(err));
       }
 
-      // Personalizar mensaje de WhatsApp para transferencia
       const msg = encodeURIComponent(`Hola JB Funnels, soy ${nombre} (Giro: ${giro}). Quiero los datos bancarios para transferir los $99 MXN y agendar mi taller 1 a 1.`);
       document.getElementById('btnWhatsAppTransfer').href = `https://wa.me/5219992248818?text=${msg}`;
 
-      // Mostrar sección de pago
       setTimeout(() => {
         document.getElementById('prefiltroForm').classList.add('hidden');
         document.getElementById('seccionPago').classList.remove('hidden');
       }, 500);
     });
-  </script>
-</body>
-</html>
+
+    // ANIMACIÓN HOMOLOGADA: NIEVE, CRISTALES DE HIELO Y EFECTO MATRIX
+    const canvas = document.getElementById('winterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const snowFlakes = [];
+    const snowCount = 75;
+    for (let i = 0; i < snowCount; i++) {
+      snowFlakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 2.5 + 0.8,
+        speedY: Math.random() * 1.1 + 0.35,
+        swayAmp: Math.random() * 0.6 + 0.2,
+        swayAngle: Math.random() * Math.PI * 2,
+        isGold: Math.random() < 0.2,
+        alpha: Math.random() * 0.65 + 0.25
+      });
+    }
+
+    const iceCrystals = [];
+    const crystalCount = 14;
+    for (let i = 0; i < crystalCount; i++) {
+      iceCrystals.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 10 + 7,
+        speedY: Math.random() * 0.7 + 0.3,
+        speedX: (Math.random() - 0.5) * 0.3,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.015,
+        alpha: Math.random() * 0.35 + 0.18
+      });
+    }
+
+    function drawIceCrystal(c) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.angle);
+      ctx.strokeStyle = `rgba(255, 253, 249, ${c.alpha})`;
+      ctx.lineWidth = 1.1;
+      ctx.shadowColor = "rgba(253, 230, 138, 0.5)";
+      ctx.shadowBlur = 6;
+
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(0, -c.size);
+        ctx.moveTo(0, -c.size * 0.55);
+        ctx.lineTo(-c.size * 0.28, -c.size * 0.78);
+        ctx.moveTo(0, -c.size * 0.55);
+        ctx.lineTo(c.size * 0.28, -c.size * 0.78);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    const matrixWords = [
+      "Andrómeda", "GEM", "Lattice", "LLaMA", "DINOv3", 
+      "Semantic ID", "CAPI 2.0", "SAM 3", "011010", "Entropy: Min", 
+      "ViASNet", "Rosetta OCR", "Power One", "VectorMatch", "2026"
+    ];
+
+    const matrixColors = ["#FDE68A", "#F5B82E", "#FFFFFF", "#6EE7B7", "#BAE6FD"];
+    const burstParticles = [];
+
+    function triggerAlgorithmBurst(x, y) {
+      const count = 8;
+      for (let i = 0; i < count; i++) {
+        const word = matrixWords[Math.floor(Math.random() * matrixWords.length)];
+        const color = matrixColors[Math.floor(Math.random() * matrixColors.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 2.8 + 1.2;
+        burstParticles.push({
+          text: word,
+          color: color,
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.5,
+          alpha: 1.0,
+          decay: Math.random() * 0.02 + 0.015,
+          size: Math.floor(Math.random() * 4 + 11)
+        });
+      }
+    }
+
+    window.addEventListener('click', (e) => {
+      triggerAlgorithmBurst(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        triggerAlgorithmBurst(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    function animateWinter() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < snowCount; i++) {
+        let s = snowFlakes[i];
+        s.swayAngle += 0.02;
+        s.y += s.speedY;
+        s.x += Math.sin(s.swayAngle) * s.swayAmp;
+
+        if (s.y > canvas.height + 10) {
+          s.y = -10;
+          s.x = Math.random() * canvas.width;
+        }
+        if (s.x > canvas.width + 10) s.x = -10;
+        if (s.x < -10) s.x = canvas.width + 10;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = s.isGold
+          ? `rgba(253, 230, 138, ${s.alpha})`
+          : `rgba(255, 255, 255, ${s.alpha})`;
+        ctx.shadowBlur = s.isGold ? 8 : 4;
+        ctx.shadowColor = s.isGold ? "#F5B82E" : "#FFFFFF";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      for (let i = 0; i < crystalCount; i++) {
+        let c = iceCrystals[i];
+        c.y += c.speedY;
+        c.x += c.speedX;
+        c.angle += c.spin;
+
+        if (c.y > canvas.height + 25) {
+          c.y = -25;
+          c.x = Math.random() * canvas.width;
+        }
+        drawIceCrystal(c);
+      }
+
+      for (let i = burstParticles.length - 1; i >= 0
