@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Taller 1 a 1 | JB Funnels</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimsonBase: '#5C0B14',
+            crimsonDeep: '#3D070E',
+            rubyCard: '#7A111D',
+            festiveGold: '#F5B82E',
+            champagne: '#FDE68A',
+            pineGreen: '#146B3A',
+            pineBright: '#1E824C',
+            snowWhite: '#FFFDF9'
+          }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top center, #8B1320 0%, #5C0B14 45%, #3B060D 100%);
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="text-snowWhite antialiased flex flex-col items-center justify-center p-4 sm:p-6">
+
+  <div class="w-full max-w-xl bg-rubyCard/90 backdrop-blur-md border border-festiveGold/40 rounded-2xl p-6 sm:p-10 shadow-2xl">
+    
+    <!-- Encabezado -->
+    <div class="text-center mb-8">
+      <a href="index.html" class="inline-flex items-center gap-3 mb-4">
+        <img src="logo.png" alt="JB Funnels" onerror="this.style.display='none';" class="h-10 w-auto">
+        <span class="font-black text-xl tracking-wider text-white">JB FUNNELS</span>
+      </a>
+      <h1 class="text-2xl sm:text-3xl font-black text-white leading-tight">
+        Reserva tu Taller 1 a 1 (3 Horas)
+      </h1>
+      <div class="mt-4 bg-crimsonDeep/80 border border-festiveGold/50 rounded-xl p-4 text-left">
+        <p class="text-xs sm:text-sm text-red-100 leading-relaxed">
+          <strong class="text-champagne block mb-1">📌 Aviso de Microcompromiso ($99 MXN):</strong>
+          Para bloquear un espacio exclusivo de 3 horas en nuestra agenda y evitar inasistencias, requerimos un depósito simbólico de <strong>$99 MXN</strong>. Completa tus datos para desbloquear las opciones de pago y elegir tu horario.
+        </p>
+      </div>
+    </div>
+
+    <!-- PASO 1: FORMULARIO PREFILTRO -->
+    <form id="prefiltroForm" class="space-y-4">
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-champagne mb-1.5">Tu Nombre Completo *</label>
+        <input type="text" id="nombre" required placeholder="Ej. Carlos Mendoza"
+               class="w-full bg-crimsonDeep/80 border border-festiveGold/30 rounded-xl px-4 py-3 text-white placeholder-red-200/40 focus:outline-none focus:border-festiveGold text-sm">
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-champagne mb-1.5">Giro de tu Negocio *</label>
+        <input type="text" id="giro" required placeholder="Ej. Clínica dental, E-commerce de ropa, Agencia..."
+               class="w-full bg-crimsonDeep/80 border border-festiveGold/30 rounded-xl px-4 py-3 text-white placeholder-red-200/40 focus:outline-none focus:border-festiveGold text-sm">
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-champagne mb-1.5">Número de WhatsApp (con lada) *</label>
+        <input type="tel" id="whatsapp" required placeholder="Ej. +52 998 123 4567"
+               class="w-full bg-crimsonDeep/80 border border-festiveGold/30 rounded-xl px-4 py-3 text-white placeholder-red-200/40 focus:outline-none focus:border-festiveGold text-sm">
+      </div>
+
+      <button type="submit" id="btnContinuar"
+              class="w-full mt-2 py-4 rounded-xl bg-festiveGold hover:bg-amber-400 text-crimsonDeep font-extrabold text-sm uppercase tracking-wider transition shadow-lg">
+        Continuar al Paso de Pago ($99 MXN) &rarr;
+      </button>
+    </form>
+
+    <!-- PASO 2: OPCIONES DE PAGO (OCULTO HASTA QUE LLENAN EL FORMULARIO) -->
+    <div id="seccionPago" class="hidden space-y-5 text-center">
+      <div class="p-4 rounded-xl bg-pineGreen/30 border border-emerald-400/40 text-emerald-100 text-xs sm:text-sm">
+        ✅ <strong>¡Datos registrados!</strong> Selecciona tu método preferido para cubrir los <strong>$99 MXN</strong> y desbloquear el calendario:
+      </div>
+
+      <!-- Botón Mercado Pago -->
+      <a href="https://mpago.la/315psbh"
+         class="block w-full py-4 px-6 rounded-xl bg-festiveGold hover:bg-amber-400 text-crimsonDeep font-black text-sm uppercase tracking-wider transition shadow-xl">
+        💳 Pagar $99 MXN con Mercado Pago
+      </a>
+      <p class="text-[11px] text-red-200/80 -mt-3">
+        Al aprobarse tu pago, serás redirigido automáticamente a los horarios disponibles.
+      </p>
+
+      <div class="relative flex py-2 items-center">
+        <div class="flex-grow border-t border-festiveGold/25"></div>
+        <span class="flex-shrink mx-3 text-xs text-champagne/80 uppercase font-semibold">o si prefieres</span>
+        <div class="flex-grow border-t border-festiveGold/25"></div>
+      </div>
+
+      <!-- Botón Transferencia WhatsApp -->
+      <a id="btnWhatsAppTransfer" href="#" target="_blank"
+         class="block w-full py-3.5 px-6 rounded-xl bg-pineGreen hover:bg-pineBright border border-emerald-400/30 text-white font-bold text-sm transition shadow-lg">
+        🏦 Pagar por Transferencia (Enviar WhatsApp)
+      </a>
+      <p class="text-[11px] text-red-200/80 -mt-3">
+        Te enviaremos los datos bancarios y, al recibir tu comprobante, te pasaremos el enlace de horarios.
+      </p>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="index.html" class="text-xs text-red-200/70 hover:text-champagne transition">&larr; Volver a JB Funnels</a>
+    </div>
+  </div>
+
+  <script>
+    // https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec
+    const SCRIPT_URL = "PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT";
+
+    document.getElementById('prefiltroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const giro = document.getElementById('giro').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const btn = document.getElementById('btnContinuar');
+
+      btn.disabled = true;
+      btn.innerText = "Guardando datos...";
+
+      // Enviar a Google Sheets en segundo plano
+      if (SCRIPT_URL && SCRIPT_URL !== "PEGAR_AQUI_TU_URL_DE_APPS_SCRIPT") {
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ nombre, giro, whatsapp })
+        }).catch(err => console.error(err));
+      }
+
+      // Personalizar mensaje de WhatsApp para transferencia
+      const msg = encodeURIComponent(`Hola JB Funnels, soy ${nombre} (Giro: ${giro}). Quiero los datos bancarios para transferir los $99 MXN y agendar mi taller 1 a 1.`);
+      document.getElementById('btnWhatsAppTransfer').href = `https://wa.me/5219992248818?text=${msg}`;
+
+      // Mostrar sección de pago
+      setTimeout(() => {
+        document.getElementById('prefiltroForm').classList.add('hidden');
+        document.getElementById('seccionPago').classList.remove('hidden');
+      }, 500);
+    });
+  </script>
+</body>
+</html>
