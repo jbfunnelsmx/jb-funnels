@@ -82,7 +82,7 @@
   </div>
 
   <!-- FONDO ANIMADO NAVIDEÑO: NIEVE, CRISTALES DE HIELO + MATRIX AL TOCAR -->
-  <canvas id="winterCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-90"></canvas>
+  <canvas id="winterCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-90"></canvas>
 
   <div class="w-full max-w-xl bg-rubyCard/90 backdrop-blur-md border border-festiveGold/40 rounded-2xl p-6 sm:p-10 shadow-2xl relative z-10">
     
@@ -166,7 +166,7 @@
   </div>
 
   <script>
-    // https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec
+    // URL DE TU GOOGLE APPS SCRIPT (LISTA Y ACTIVA)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec";
 
     document.getElementById('prefiltroForm').addEventListener('submit', function(e) {
@@ -180,7 +180,7 @@
       btn.disabled = true;
       btn.innerText = "Guardando datos...";
 
-      if (SCRIPT_URL && SCRIPT_URL !== "https://script.google.com/macros/s/AKfycbzR0KBMBh0vWUtJhuW3TYTZBcnM3VYryLTagv0sp6gVG2o3aeOAoWiQvLeSncy3XgVAYg/exec") {
+      if (SCRIPT_URL) {
         fetch(SCRIPT_URL, {
           method: 'POST',
           mode: 'no-cors',
@@ -342,4 +342,29 @@
         drawIceCrystal(c);
       }
 
-      for (let i = burstParticles.length - 1; i >= 0
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        let p = burstParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        ctx.save();
+        ctx.font = `bold ${p.size}px 'JetBrains Mono', monospace`;
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 10;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+
+        if (p.alpha <= 0) {
+          burstParticles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateWinter);
+    }
+    animateWinter();
+  </script>
+</body>
+</html>
